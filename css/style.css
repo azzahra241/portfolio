@@ -1,0 +1,205 @@
+/* ========================================================================= */
+/* CUSTOM STYLES, ANIMASI BLUR-SCROLL, & TEMA LIGHT / DARK BERKELAS          */
+/* ========================================================================= */
+
+/* Latar Belakang Bersih & Elegan (Tanpa Grid Kasar) */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Transisi Halus pada Pergantian Tema & Scroll Halaman */
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ========================================================================= */
+/* SLIDING NAVBAR PILL INDICATOR & ACTIVE NAV LINKS                          */
+/* ========================================================================= */
+#nav-pill-indicator {
+  top: 0;
+  left: 0;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.25s ease;
+  will-change: transform, width, height;
+}
+
+/* Memastikan teks nav link yang aktif selalu putih bersih dan tidak hilang saat kursor meng-hover */
+.nav-link.is-active,
+.nav-link.is-active:hover,
+.nav-link.is-active:focus {
+  color: #ffffff !important;
+}
+
+.dark .nav-link.is-active,
+.dark .nav-link.is-active:hover,
+.dark .nav-link.is-active:focus {
+  color: #ffffff !important;
+}
+
+/* ========================================================================= */
+/* ANIMASI SCROLL BLUR REVEAL (LEBIH HALUS & ELEGAN)                        */
+/* ========================================================================= */
+.scroll-blur-reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.scroll-blur-reveal.is-revealed {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger delay */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* ========================================================================= */
+/* KARTU GAYA REFERENSI (SUPPORT LIGHT & DARK MODE)                         */
+/* ========================================================================= */
+.ref-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 24px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease;
+}
+
+.dark .ref-card {
+  background: #11121d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ref-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(81, 69, 205, 0.35);
+  box-shadow: 0 18px 36px -12px rgba(81, 69, 205, 0.12);
+}
+
+.dark .ref-card:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 20px 40px -12px rgba(139, 92, 246, 0.22), 0 0 20px rgba(139, 92, 246, 0.1);
+}
+
+.ref-card:active {
+  transform: translateY(-2px) scale(0.99);
+  transition-duration: 0.12s;
+}
+
+/* Glow Efek Teks & Tombol */
+.text-glow-violet {
+  text-shadow: 0 0 24px rgba(139, 92, 246, 0.4);
+}
+
+.shadow-glow-indigo {
+  box-shadow: 0 10px 30px -10px rgba(81, 69, 205, 0.35);
+}
+
+.shadow-glow-violet {
+  box-shadow: 0 10px 30px -8px rgba(139, 92, 246, 0.45);
+}
+
+/* ========================================================================= */
+/* DRAG TO SCROLL CAROUSEL (TANPA TOMBOL PANAH, CLEAN & RESPONSIVE)          */
+/* ========================================================================= */
+.drag-scroll-container {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.drag-scroll-container.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto !important;
+}
+
+.drag-scroll-container.is-dragging .ref-card {
+  pointer-events: none;
+  transform: none !important;
+}
+
+/* Hilangkan Scrollbar default agar bersih seperti di gambar referensi */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Scrollbar Halaman */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(81, 69, 205, 0.25);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(81, 69, 205, 0.5);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.65);
+}
+
+/* ========================================================================= */
+/* MODAL POPUP PREVIEW SERTIFIKAT & PDF VIEWER                               */
+/* ========================================================================= */
+.modal-overlay {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-content-box {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.modal-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal-hidden .modal-content-box {
+  transform: scale(0.94) translateY(16px);
+}
+
+.modal-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-visible .modal-content-box {
+  transform: scale(1) translateY(0);
+}
+
+/* Memastikan gambar sertifikat selalu tampil utuh (full) tanpa terpotong di atas */
+#modal-cert-img {
+  max-height: min(52vh, 520px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}

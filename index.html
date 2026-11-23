@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Az-Zahra Putri | Data Scientist & Analyst Portfolio</title>
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans (Modern, Clean, Sans-Serif Sesuai Referensi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            cream: {
+              50: '#fdfbf7',
+              100: '#faf8f4', // Base Light Theme
+              200: '#f4ede1',
+              300: '#e9ddcb',
+              800: '#2b2620',
+            },
+            midnight: {
+              800: '#1e293b',
+              850: '#131b2e',
+              900: '#0f172a', // Base Dark Theme
+              950: '#090e1a',
+            },
+            accent: {
+              indigo: '#5145cd',
+              'indigo-light': '#685df5',
+              violet: '#8b5cf6',
+              'violet-light': '#a78bfa',
+              rose: '#e63f6e',
+            }
+          },
+          boxShadow: {
+            'glow-indigo': '0 10px 30px -10px rgba(81, 69, 205, 0.35)',
+            'glow-violet': '0 10px 30px -8px rgba(139, 92, 246, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS (Animasi Scroll Blur, Grid Texture, Modal, dll.) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-cream-100 text-slate-800 dark:bg-midnight-900 dark:text-slate-100 font-sans antialiased selection:bg-accent-indigo selection:text-white transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- Ambient Glow Orbs di Background (Halus, Tanpa Grid) -->
+  <div class="fixed top-0 left-1/4 w-[600px] h-[600px] bg-accent-indigo/5 dark:bg-violet-600/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+  <div class="fixed top-1/3 right-10 w-[500px] h-[500px] bg-purple-600/5 dark:bg-purple-600/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+
+
+  <!-- ========================================================================= -->
+  <!-- 1. NAVBAR (Header dengan Theme Switcher & Navigasi Clean)                 -->
+  <!-- ========================================================================= -->
+  <header class="relative sticky top-0 z-50 w-full transition-all duration-300 border-b border-stone-200/80 dark:border-slate-800/80 bg-cream-100/90 dark:bg-midnight-900/90 backdrop-blur-md" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative flex items-center justify-between h-14 sm:h-16 lg:h-20">
+        
+        <!-- Brand Logo (Left) -->
+        <a href="#home" class="group flex items-center gap-2 shrink-0 focus:outline-none" aria-label="Home">
+          <span id="brand-name" class="font-bold text-base sm:text-lg lg:text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-accent-indigo dark:group-hover:text-violet-400 transition-colors">
+            Az-Zahra<span class="text-accent-indigo dark:text-violet-400"> Putri</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links (Centered Dead-Center Secara Sempurna) -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 sm:gap-1.5 p-0.5 absolute left-1/2 -translate-x-1/2">
+          <!-- Active Nav Pill Indicator yang Meluncur Halus -->
+          <span id="nav-pill-indicator" class="absolute top-0 left-0 pointer-events-none rounded-xl bg-accent-indigo dark:bg-violet-600 shadow-sm opacity-0 z-0"></span>
+
+          <a href="#home" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">Home</a>
+          <a href="#about" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">About</a>
+          <a href="#experience" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">Career</a>
+          <a href="#skills" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">Skills</a>
+          <a href="#projects" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">Projects</a>
+          <a href="#licenses" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">Certificates</a>
+          <a href="#contact" class="nav-link relative z-10 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-accent-indigo dark:hover:text-violet-400 inline-flex items-center justify-center text-center transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Side: Theme Switcher & CTA Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          
+          <!-- Theme Switcher Dropdown Container (Light, Dark, System) -->
+          <div class="relative" id="theme-dropdown-container">
+            <button id="theme-menu-btn" type="button" aria-expanded="false" aria-label="Select Theme Mode" class="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-lg sm:rounded-xl bg-stone-200/70 dark:bg-slate-800 border border-stone-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-accent-indigo dark:hover:border-violet-500 hover:text-accent-indigo dark:hover:text-violet-400 transition-all shadow-sm">
+              <span id="theme-active-icon"></span>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="theme-dropdown-menu" class="hidden absolute right-0 mt-2 w-40 rounded-2xl bg-white dark:bg-midnight-800 border border-stone-200 dark:border-slate-700 shadow-xl py-2 z-50 text-sm font-medium transition-all">
+              <button data-theme-value="light" class="theme-option w-full px-4 py-2.5 flex items-center justify-between hover:bg-stone-100 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                  Light
+                </span>
+                <span class="check-icon opacity-0 text-accent-indigo dark:text-violet-400">✓</span>
+              </button>
+              <button data-theme-value="dark" class="theme-option w-full px-4 py-2.5 flex items-center justify-between hover:bg-stone-100 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                  Dark
+                </span>
+                <span class="check-icon opacity-0 text-accent-indigo dark:text-violet-400">✓</span>
+              </button>
+              <button data-theme-value="system" class="theme-option w-full px-4 py-2.5 flex items-center justify-between hover:bg-stone-100 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  System
+                </span>
+                <span class="check-icon opacity-0 text-accent-indigo dark:text-violet-400">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Let's Talk CTA Button (Desktop & Tablet) -->
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 lg:px-5 lg:py-2.5 rounded-lg lg:rounded-xl bg-accent-indigo hover:bg-accent-indigo-light dark:bg-violet-600 dark:hover:bg-violet-500 text-white font-semibold text-xs sm:text-sm shadow-md active:scale-95 transition-all">
+            <span>Let's Talk</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle Button -->
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Open Navigation Menu" class="lg:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-stone-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-accent-indigo dark:hover:text-violet-400 focus:outline-none transition-colors">
+            <svg id="hamburger-icon" class="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+            <svg id="close-icon" class="w-4 h-4 sm:w-5 sm:h-5 hidden transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu (Collapsible Floating Overlay Ringkas & Proporsional untuk HP & Tablet) -->
+    <div id="mobile-menu-drawer" class="lg:hidden absolute top-full left-0 w-full max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-cream-100/95 dark:bg-midnight-900/95 border-b border-stone-200 dark:border-slate-800 backdrop-blur-xl shadow-2xl z-50">
+      <div class="px-4 py-2.5 sm:px-6 sm:py-3.5 space-y-1 sm:space-y-1.5 max-w-sm sm:max-w-md mx-auto">
+        <a href="#home" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">About</a>
+        <a href="#experience" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">Career</a>
+        <a href="#skills" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">Skills</a>
+        <a href="#projects" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">Projects</a>
+        <a href="#licenses" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">Certificates</a>
+        <a href="#contact" class="mobile-nav-link block px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-stone-200/60 dark:hover:bg-slate-800/80 hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">Contact</a>
+        <div class="pt-1.5 sm:pt-2">
+          <a href="#contact" class="mobile-nav-link block text-center py-2 px-3.5 rounded-lg bg-accent-indigo hover:bg-accent-indigo-light dark:bg-violet-600 dark:hover:bg-violet-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+            Let's Talk
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ========================================================================= -->
+    <!-- 2. HERO SECTION (SESUAI REFERENSI GAMBAR 3)                                -->
+    <!-- ========================================================================= -->
+    <section id="home" class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Kolom Kiri: Teks Sambutan & CTA (Sesuai Referensi) -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left scroll-blur-reveal">
+            
+            <!-- Top Tag Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-200/80 dark:bg-violet-950/40 border border-stone-300/80 dark:border-violet-500/30 text-xs font-semibold tracking-wide text-slate-700 dark:text-violet-300 shadow-sm">
+              <span class="text-accent-indigo dark:text-violet-400">✨</span>
+              <span id="hero-role-badge">Data Science & Data Analytics</span>
+            </div>
+
+            <!-- Big Main Headline (Bold Sans-Serif + Violet Gradient) -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+              <span id="hero-title-line1">Data Scientist</span> <br />
+              <span id="hero-title-line2" class="bg-gradient-to-r from-accent-indigo via-purple-600 to-accent-rose dark:from-violet-400 dark:via-purple-300 dark:to-indigo-300 bg-clip-text text-transparent text-glow-violet">
+                Machine Learning & AI
+              </span>
+            </h1>
+
+            <!-- Subtitle Bio -->
+            <p id="hero-tagline" class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              I specialize in transforming raw data into actionable insights through statistical analysis and predictive modeling.
+            </p>
+
+            <p id="hero-subdesc" class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Undergraduate Informatics Engineering student at Universitas Pancasila with a hands-on technical background in Python and database management.
+            </p>
+
+            <!-- CTA Action Buttons (View Projects & Download CV) -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-3">
+              <a href="#projects" class="px-6 py-3 rounded-full bg-accent-indigo hover:bg-accent-indigo-light dark:bg-violet-600 dark:hover:bg-violet-500 text-white font-semibold text-sm shadow-md hover:shadow-xl transition-all duration-200 active:scale-95 flex items-center gap-2">
+                <span>→ View Projects</span>
+              </a>
+
+              <a id="hero-download-cv" href="cv/CV_Az-Zahra_Putri.pdf" download="CV_Az-Zahra_Putri.pdf" target="_blank" class="px-6 py-3 rounded-full bg-white dark:bg-white/5 hover:bg-stone-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-stone-300 dark:border-white/15 transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-sm">
+                <svg class="w-4 h-4 text-accent-indigo dark:text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Download CV</span>
+              </a>
+            </div>
+
+            <!-- Tech Tags Chips Row (Sesuai Referensi) -->
+            <div id="hero-tech-tags" class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-4">
+              <!-- Injected by render.js -->
+            </div>
+
+          </div>
+
+          <!-- Kolom Kanan: Portrait Photo Card (Sesuai Referensi Gambar 3) -->
+          <div class="lg:col-span-5 relative flex justify-center scroll-blur-reveal delay-200">
+            <div class="relative w-full max-w-sm sm:max-w-md">
+              
+              <!-- Subtle Background Ambient Glow -->
+              <div class="absolute -inset-2 bg-gradient-to-r from-accent-indigo/20 via-purple-600/15 to-violet-600/20 dark:from-violet-600/30 dark:via-purple-600/20 dark:to-indigo-600/30 rounded-[36px] blur-xl opacity-60"></div>
+
+              <!-- Main Frame Container -->
+              <div class="relative rounded-[32px] overflow-hidden border border-stone-200/90 dark:border-white/15 bg-white dark:bg-[#10111e] shadow-xl dark:shadow-2xl group">
+                
+                <!-- Portrait Image -->
+                <div class="w-full aspect-[4/5] overflow-hidden bg-stone-100 dark:bg-[#0c0d17] flex items-center justify-center relative">
+                  <img id="hero-avatar-img" src="images/az-zahra.svg" alt="Az-Zahra Putri Portrait" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" />
+                  
+                  <!-- Gradient Shadow at the bottom of the photo -->
+                  <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-white via-white/40 to-transparent dark:from-[#10111e] dark:via-[#10111e]/40 dark:to-transparent pointer-events-none"></div>
+
+                  <!-- Floating Name Tag Badge in Bottom Left (Sesuai Referensi) -->
+                  <div class="absolute bottom-5 left-5 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#141525]/90 border border-stone-200/80 dark:border-white/15 backdrop-blur-md shadow-xl flex flex-col pointer-events-none">
+                    <span id="hero-person-name" class="font-bold text-slate-900 dark:text-white text-sm tracking-tight">Az-Zahra</span>
+                    <span id="hero-person-role" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Informatics Engineering Student</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 3. ABOUT SECTION (Profile & Academic Background)                          -->
+    <!-- ========================================================================= -->
+    <section id="about" class="py-20 border-t border-stone-200/70 dark:border-white/5 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-blur-reveal">
+          <span class="text-accent-indigo dark:text-violet-400 font-mono font-semibold text-xs tracking-widest uppercase">
+            — ABOUT ME —
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
+            Profile & Academic Foundation
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+            A fusion of computational science, predictive modeling, and real-world solution-oriented research ethos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+          
+          <!-- Profil Personal Card -->
+          <div class="ref-card p-7 sm:p-8 flex flex-col justify-between scroll-blur-reveal delay-100">
+            <div>
+              <h3 id="about-heading" class="text-xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
+                <!-- Injected by render.js -->
+              </h3>
+              <div id="about-paragraphs" class="space-y-3">
+                <!-- Injected by render.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Formal Education Card -->
+          <div class="ref-card p-7 sm:p-8 flex flex-col justify-between scroll-blur-reveal delay-200">
+            <div>
+              <div class="flex items-center gap-3 mb-6 pb-4 border-b border-stone-100 dark:border-white/5">
+                <div class="w-10 h-10 rounded-xl bg-accent-indigo/10 dark:bg-violet-600/15 border border-accent-indigo/20 dark:border-violet-500/30 flex items-center justify-center text-accent-indigo dark:text-violet-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="text-base font-bold text-slate-900 dark:text-white">Academic Background</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Formal Higher & Secondary Education</p>
+                </div>
+              </div>
+
+              <!-- Education Dynamic List Container -->
+              <div id="education-container" class="space-y-6"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 4. EXPERIENCE SUMMARY (SESUAI REFERENSI GAMBAR 5)                         -->
+    <!-- ========================================================================= -->
+    <section id="experience" class="py-20 border-t border-stone-200/70 dark:border-white/5 scroll-mt-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-blur-reveal">
+          <span class="text-accent-indigo dark:text-violet-400 font-mono font-semibold text-xs tracking-widest uppercase">
+            — CAREER —
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
+            Experience Summary
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+            A concise look at the roles where I've applied analysis, teaching, and coordination skills.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline Container Sesuai Referensi 5 -->
+        <div id="experience-timeline-container" class="space-y-2">
+          <!-- Injected by render.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 5. TECH STACK & SKILLS (SESUAI REFERENSI GAMBAR 2)                        -->
+    <!-- ========================================================================= -->
+    <section id="skills" class="py-20 border-t border-stone-200/70 dark:border-white/5 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-blur-reveal">
+          <span class="text-accent-indigo dark:text-violet-400 font-mono font-semibold text-xs tracking-widest uppercase">
+            — CAPABILITIES —
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
+            Tech Stack & Skills
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+            A focused toolkit spanning machine learning, statistical modeling, database systems, and leadership.
+          </p>
+        </div>
+
+        <!-- Skills Grid Container (Sesuai Referensi 2) -->
+        <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Injected by render.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 6. FEATURED PROJECTS (SESUAI REFERENSI GAMBAR 4 - TANPA TOMBOL PANAH)     -->
+    <!-- ========================================================================= -->
+    <section id="projects" class="py-20 border-t border-stone-200/70 dark:border-white/5 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header with Filter Tabs (No Arrows, Spacing Dekat Sesuai Request) -->
+        <div class="text-center max-w-2xl mx-auto mb-6 scroll-blur-reveal">
+          <span class="text-accent-indigo dark:text-violet-400 font-mono font-semibold text-xs tracking-widest uppercase">
+            — PORTFOLIO —
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
+            Featured Projects
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+            Case studies and builds across machine learning, data science, and predictive analytics. Select any project to open a full case study.
+          </p>
+          
+          <!-- Category Filter Tabs (Sesuai Referensi 4) -->
+          <div id="project-filter-tabs" class="flex flex-wrap items-center justify-center gap-2 mt-5">
+            <!-- Filter buttons injected by render.js -->
+          </div>
+        </div>
+
+        <!-- Horizontal Drag Track (Space Dekat dengan Header) -->
+        <div id="projects-track" class="drag-scroll-container flex gap-6 overflow-x-auto no-scrollbar pt-2 pb-6 px-1 scroll-smooth">
+          <!-- Project Cards Injected Automatically -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 7. CERTIFICATES (SESUAI REFERENSI GAMBAR 1 - GAMBAR + FITUR PDF)          -->
+    <!-- ========================================================================= -->
+    <section id="licenses" class="py-20 border-t border-stone-200/70 dark:border-white/5 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header with Filter Tabs (No Arrows, Spacing Dekat Sesuai Request) -->
+        <div class="text-center max-w-2xl mx-auto mb-6 scroll-blur-reveal">
+          <span class="text-accent-indigo dark:text-violet-400 font-mono font-semibold text-xs tracking-widest uppercase">
+            — CREDENTIALS —
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
+            Certificates
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+            Collection of 18 official professional certifications from Dicoding Indonesia covering Machine Learning, Data Science, AI, and Software Engineering.
+          </p>
+          
+          <!-- Category Filter Tabs (Sesuai Referensi 1) -->
+          <div id="cert-filter-tabs" class="flex flex-wrap items-center justify-center gap-2 mt-5">
+            <!-- Filter buttons injected by render.js -->
+          </div>
+        </div>
+
+        <!-- Horizontal Drag Track (Space Dekat dengan Header) -->
+        <div id="certificates-track" class="drag-scroll-container flex gap-6 overflow-x-auto no-scrollbar pt-2 pb-6 px-1 scroll-smooth">
+          <!-- Certificate Cards Injected Automatically as Carousel Items -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 8. CONTACT & CALL TO ACTION                                               -->
+    <!-- ========================================================================= -->
+    <section id="contact" class="py-24 border-t border-stone-200/70 dark:border-white/5 relative overflow-hidden scroll-mt-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="relative rounded-[32px] bg-gradient-to-tr from-stone-100 via-white to-stone-50 dark:from-[#161729] dark:via-[#121323] dark:to-[#1c1833] p-8 sm:p-14 text-slate-900 dark:text-white shadow-xl dark:shadow-2xl border border-stone-200/90 dark:border-white/10 overflow-hidden text-center scroll-blur-reveal">
+          
+          <!-- Background Ambient Rings -->
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-accent-indigo/10 dark:bg-violet-600/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -top-20 w-80 h-80 bg-purple-600/10 dark:bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 space-y-6 max-w-2xl mx-auto">
+            <span class="text-accent-indigo dark:text-violet-400 font-mono font-semibold text-xs tracking-widest uppercase">
+              — COLLABORATE —
+            </span>
+
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+              Have a Data Challenge or Looking to Build Something Impactful?
+            </h2>
+
+            <div class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-stone-200/60 dark:bg-white/5 px-3.5 py-1.5 rounded-full border border-stone-300/80 dark:border-white/10">
+              <span>📍</span>
+              <span>South Tangerang, Indonesia</span>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+              I am always open to discussing internship opportunities, freelance data science projects, or exploring artificial intelligence solutions together.
+            </p>
+
+            <!-- Contact Actions (Direct Gmail Compose + Quick Copy) -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 pt-4">
+              <div class="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 p-1 pl-4 sm:pl-5 gap-2 shadow-md transition-all">
+                <a id="contact-email-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=azzahra.ptr031@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:opacity-80 transition-opacity text-xs sm:text-sm font-semibold truncate py-1.5" title="Compose new message in Gmail">
+                  <svg class="w-4 h-4 text-accent-indigo dark:text-violet-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  <span id="contact-email-text" class="truncate">azzahra.ptr031@gmail.com</span>
+                </a>
+                <button id="copy-email-btn" data-email="azzahra.ptr031@gmail.com" type="button" class="px-3.5 py-2 rounded-full bg-white/15 dark:bg-slate-200/90 hover:bg-white/25 dark:hover:bg-slate-300 text-white dark:text-slate-900 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors active:scale-95" title="Copy email address to clipboard">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <a id="contact-whatsapp-btn" href="https://wa.me/6281288314930" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                <span>WhatsApp (+6281288314930)</span>
+              </a>
+
+              <a id="contact-linkedin-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-stone-200/80 hover:bg-stone-300 dark:bg-white/10 dark:hover:bg-white/15 border border-stone-300 dark:border-white/20 text-slate-800 dark:text-white font-semibold text-xs sm:text-sm transition-all backdrop-blur-md active:scale-95 flex items-center justify-center gap-2 shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+            <p id="copy-feedback" class="text-xs text-accent-indigo dark:text-violet-300 transition-opacity opacity-0 font-medium">
+              ✓ Email address copied to clipboard!
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ========================================================================= -->
+  <!-- 9. FOOTER SECTION (Full-Width Layar Penuh & Elegan)                       -->
+  <!-- ========================================================================= -->
+  <footer class="w-full border-t border-stone-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-midnight-950/70 backdrop-blur-md mt-16 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        
+        <!-- Brand & Copyright -->
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
+          <a href="#home" class="font-bold text-slate-900 dark:text-white text-base tracking-tight hover:text-accent-indigo dark:hover:text-violet-400 transition-colors">
+            Az-Zahra<span class="text-accent-indigo dark:text-violet-400"> Putri</span>
+          </a>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            © <span id="current-year">2026</span> <span id="footer-name">Az-Zahra Putri</span>. All rights reserved.
+          </p>
+        </div>
+
+        <!-- Social Media & Back to Top -->
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+          <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+            <a id="footer-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent-indigo dark:hover:text-violet-400 transition-colors" aria-label="GitHub">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            </a>
+            <a id="footer-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent-indigo dark:hover:text-violet-400 transition-colors" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a id="footer-medium" href="https://medium.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent-indigo dark:hover:text-violet-400 transition-colors text-xs font-bold font-mono tracking-tighter" aria-label="Medium">
+              MEDIUM
+            </a>
+          </div>
+
+          <!-- Back to Top Button -->
+          <a href="#home" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-accent-indigo dark:hover:text-white transition-colors flex items-center gap-1.5 pl-3 border-l border-stone-200 dark:border-white/10">
+            <span>Back to Top</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ========================================================================= -->
+  <!-- 10. MODAL VIEWER SERTIFIKAT & PDF                                         -->
+  <!-- ========================================================================= -->
+  <div id="cert-pdf-modal" class="modal-overlay modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    
+    <div class="modal-content-box relative w-full max-w-5xl max-h-[92vh] sm:max-h-[90vh] rounded-[28px] bg-white dark:bg-[#121323] border border-stone-200 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-white">
+      
+      <!-- Modal Header (shrink-0 agar tidak tertekan) -->
+      <div class="flex items-center justify-between p-4 sm:p-6 border-b border-stone-100 dark:border-white/10 bg-stone-50 dark:bg-[#16172a] shrink-0">
+        <div>
+          <span id="modal-cert-issuer" class="text-xs font-semibold text-accent-indigo dark:text-violet-400 uppercase tracking-wider">Dicoding Indonesia</span>
+          <h3 id="modal-cert-title" class="text-base sm:text-xl font-bold tracking-tight mt-0.5">
+            Certification Title
+          </h3>
+          <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <span id="modal-cert-id">ID: DICODING-2026</span>
+            <span>•</span>
+            <span id="modal-cert-date">July 2026</span>
+          </div>
+        </div>
+
+        <!-- Close Button -->
+        <button id="modal-close-btn" type="button" aria-label="Close Certificate Preview" class="w-10 h-10 rounded-full bg-stone-200/70 dark:bg-white/5 hover:bg-stone-300 dark:hover:bg-white/10 border border-stone-300/80 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body: High Resolution Certificate Preview & Full Description (Auto-fit tanpa terpotong) -->
+      <div id="modal-cert-body" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-stone-100/60 dark:bg-[#090a12]/90">
+        
+        <!-- Certificate Image Frame -->
+        <div class="w-fit max-w-full mx-auto rounded-2xl overflow-hidden border border-stone-200/90 dark:border-white/15 shadow-xl bg-white flex items-center justify-center">
+          <img id="modal-cert-img" src="" alt="Certificate Preview" class="block max-h-[50vh] sm:max-h-[56vh] w-auto max-w-full object-contain" />
+        </div>
+
+        <!-- Full Description & Competencies Card (Penjelasan Lengkap) -->
+        <div class="w-full max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-white/95 dark:bg-[#161729] border border-stone-200/90 dark:border-white/10 shadow-sm">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-indigo dark:bg-violet-400"></span>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 font-mono">
+              Curriculum & Competency Summary
+            </h4>
+          </div>
+          <p id="modal-cert-desc" class="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <!-- Full description injected by render.js -->
+          </p>
+
+          <!-- Badges & Verification URL -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 mt-3 border-t border-stone-100 dark:border-white/5 text-[11px] font-medium">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modal-cert-badge-category" class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-stone-200/80 dark:border-white/10">
+                <!-- Category -->
+              </span>
+            </div>
+
+            <a id="modal-cert-verify-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent-indigo dark:text-violet-400 hover:underline flex items-center gap-1 font-semibold transition-colors">
+              <span>Official Verification on Dicoding</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Action Buttons (shrink-0) -->
+      <div class="p-3.5 sm:p-5 border-t border-stone-100 dark:border-white/10 bg-stone-50 dark:bg-[#16172a] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <span class="text-xs text-slate-500 dark:text-slate-400">
+          Verified Industry Professional Credential
+        </span>
+
+        <div class="flex items-center gap-3">
+          <a id="modal-opentab-pdf-btn" href="certificates/Dicoding_Certification_Bundle.pdf" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-stone-200/80 hover:bg-stone-300 dark:bg-white/5 dark:hover:bg-white/10 border border-stone-300/80 dark:border-white/15 text-slate-800 dark:text-slate-200 font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+            <span>Open PDF in New Tab</span>
+            <svg class="w-3.5 h-3.5 text-accent-indigo dark:text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+
+          <a id="modal-download-pdf-btn" href="certificates/Dicoding_Certification_Bundle.pdf" download class="px-5 py-2.5 rounded-full bg-accent-indigo hover:bg-accent-indigo-light dark:bg-violet-600 dark:hover:bg-violet-500 text-white font-semibold text-xs shadow-md transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <span>Download PDF Document</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- 11. MODULAR DATA & SCRIPTS                                                -->
+  <!-- ========================================================================= -->
+  <script src="js/data/profile.js"></script>
+  <script src="js/data/skills.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/data/certificates.js"></script>
+
+  <!-- Template Rendering Engine -->
+  <script src="js/render.js"></script>
+
+  <!-- App Core (Theme Engine, Direct Nav Jump, Scroll Blur Reveal, PDF Modal) -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
