@@ -545,9 +545,17 @@
   }
 
   if (emailLinkBtn) {
-    emailLinkBtn.addEventListener('click', () => {
-      const email = copyBtn ? copyBtn.getAttribute('data-email') : "azzahra.ptr031@gmail.com";
+    emailLinkBtn.addEventListener('click', (e) => {
+      const email = (copyBtn ? copyBtn.getAttribute('data-email') : null) || "azzahra.ptr031@gmail.com";
       showCopyFeedback(email);
+
+      const isMobileOrTablet = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+
+      if (isMobileOrTablet) {
+        e.preventDefault();
+        window.location.href = `mailto:${email}`;
+      }
     });
   }
 

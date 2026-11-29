@@ -113,7 +113,20 @@
     const footerMedium = document.getElementById('footer-medium');
 
     if (data.contact) {
-      if (contactEmailBtn) contactEmailBtn.setAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${data.contact.email}`);
+      const isMobileOrTablet = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+
+      if (contactEmailBtn) {
+        if (isMobileOrTablet) {
+          contactEmailBtn.setAttribute('href', `mailto:${data.contact.email}`);
+          contactEmailBtn.removeAttribute('target');
+          contactEmailBtn.removeAttribute('rel');
+        } else {
+          contactEmailBtn.setAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${data.contact.email}`);
+          contactEmailBtn.setAttribute('target', '_blank');
+          contactEmailBtn.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
       if (contactEmailText) contactEmailText.textContent = data.contact.email;
       if (copyEmailBtn) copyEmailBtn.setAttribute('data-email', data.contact.email);
       if (copyEmailText) copyEmailText.textContent = `Copy Email: ${data.contact.email}`;

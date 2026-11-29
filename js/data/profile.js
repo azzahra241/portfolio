@@ -16,7 +16,7 @@ window.profileData = {
   location: "Tangerang Selatan, Indonesia",
 
   // Profile Portrait Image & CV File
-  avatarImage: "images/foto.JPEG",
+  avatarImage: "images/foto.jpeg",
   cvDownloadUrl: "cv/CV_Az-Zahra_Putri.pdf",
 
   // Hero Section (Directly aligned with CV)
