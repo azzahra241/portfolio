@@ -108,25 +108,97 @@
 
 
   // -----------------------------------------------------------------------
-  // 2. NAV LINK CLICK & SLIDING PILL INDICATOR
+  // 2. NAV LINK CLICK, CUSTOM SMOOTH SCROLL & SLIDING PILL INDICATOR
   // -----------------------------------------------------------------------
   let isNavClicking = false;
   let targetSectionId = null;
-  let navClickDebounce = null;
-  let navClickTimeout = null;
   let currentActiveHref = '';
+  let scrollAnimId = null;
+  let cancelManualScrollHandler = null;
+  let cachedSectionOffsets = [];
 
   const navIndicator = document.getElementById('nav-pill-indicator');
   const desktopNav = document.getElementById('desktop-nav');
 
+  function cancelSmoothScroll() {
+    if (scrollAnimId !== null) {
+      cancelAnimationFrame(scrollAnimId);
+      scrollAnimId = null;
+    }
+    if (cancelManualScrollHandler) {
+      window.removeEventListener('wheel', cancelManualScrollHandler);
+      window.removeEventListener('touchstart', cancelManualScrollHandler);
+      cancelManualScrollHandler = null;
+    }
+  }
+
+  function updateSectionOffsets() {
+    const sections = document.querySelectorAll('section[id]');
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    cachedSectionOffsets = Array.from(sections).map(sec => ({
+      id: sec.id,
+      top: sec.getBoundingClientRect().top + scrollY
+    }));
+  }
+
   function endNavClickLock() {
-    clearTimeout(navClickDebounce);
-    clearTimeout(navClickTimeout);
     isNavClicking = false;
     if (targetSectionId) {
       setActiveNavLink(`#${targetSectionId}`, true);
       targetSectionId = null;
     }
+    if (window.refreshScrollReveal) {
+      window.refreshScrollReveal();
+    }
+  }
+
+  function smoothScrollTo(targetY, onComplete) {
+    cancelSmoothScroll();
+
+    const startY = window.pageYOffset || document.documentElement.scrollTop;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const clampedTargetY = Math.max(0, Math.min(targetY, maxScroll));
+    const distance = clampedTargetY - startY;
+
+    if (Math.abs(distance) < 2) {
+      window.scrollTo(0, clampedTargetY);
+      if (onComplete) onComplete();
+      return;
+    }
+
+    // Durasi adaptif mulus (min 400ms, max 760ms)
+    const duration = Math.min(760, Math.max(400, Math.abs(distance) * 0.25));
+    let startTime = null;
+
+    // Jika user menggulir manual saat animasi berlangsung, hentikan segera agar responsif
+    cancelManualScrollHandler = () => {
+      cancelSmoothScroll();
+      endNavClickLock();
+    };
+    window.addEventListener('wheel', cancelManualScrollHandler, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelManualScrollHandler, { passive: true, once: true });
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeInOutCubic(progress);
+
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        scrollAnimId = requestAnimationFrame(step);
+      } else {
+        cancelSmoothScroll();
+        if (onComplete) onComplete();
+      }
+    }
+
+    scrollAnimId = requestAnimationFrame(step);
   }
 
   function updateNavPill(targetLink) {
@@ -171,65 +243,50 @@
   }
 
   function setupDirectNavJumps() {
-    const allLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+    const allAnchorLinks = document.querySelectorAll('a[href^="#"]');
 
-    allLinks.forEach(link => {
+    allAnchorLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.length <= 1) return;
+      const targetId = href.substring(1);
+      if (!document.getElementById(targetId)) return;
+
       link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href || !href.startsWith('#')) return;
-
-        const targetId = href.substring(1);
         const targetSection = document.getElementById(targetId);
         if (!targetSection) return;
 
         e.preventDefault();
 
-        // 1. Kunci scroll spy agar animasi pill tidak melompat bolak-balik saat halaman bergulir
+        // 1. Kunci scroll spy agar pill indikator meluncur mulus langsung ke target tanpa bolak-balik
         isNavClicking = true;
         targetSectionId = targetId;
-        clearTimeout(navClickDebounce);
-        clearTimeout(navClickTimeout);
 
-        // 2. Luncurkan pill indikator langsung ke link yang dituju tanpa mampir ke link lain
+        // 2. Luncurkan pill indikator langsung ke link yang dituju
         setActiveNavLink(href, true);
 
-        // 3. Langsung hilangkan blur pada section target agar terlihat seketika
+        // 3. Langsung munculkan konten di section target sebelum bergulir agar tidak animasi di tengah jalan
         targetSection.querySelectorAll('.scroll-blur-reveal').forEach(el => {
           el.classList.add('is-revealed');
         });
         targetSection.classList.add('is-revealed');
 
-        // 4. Scroll halus langsung ke target section
+        // 4. Tutup mobile drawer jika sedang terbuka
+        closeMobileDrawer();
+
+        // 5. Scroll halus 60/120fps langsung ke target section
         const navbar = document.getElementById('navbar');
         const navHeight = navbar ? navbar.offsetHeight : 80;
         const targetOffsetTop = targetSection.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
 
-        window.scrollTo({
-          top: targetOffsetTop,
-          behavior: 'smooth'
-        });
-
-        // 5. Tutup mobile drawer jika sedang terbuka
-        closeMobileDrawer();
-
-        // 6. Tangani selesainya scroll secara presisi dengan event scrollend atau safety timer
-        if ('onscrollend' in window) {
-          const handleScrollEnd = () => {
-            endNavClickLock();
-            window.removeEventListener('scrollend', handleScrollEnd);
-          };
-          window.addEventListener('scrollend', handleScrollEnd, { once: true });
-        }
-
-        // Safety fallback timer untuk memastikan lock selalu terlepas setelah animasi scroll selesai
-        navClickTimeout = setTimeout(() => {
+        smoothScrollTo(targetOffsetTop, () => {
           endNavClickLock();
-        }, 1600);
+        });
       });
     });
 
-    // Sesuaikan posisi pill indikator jika jendela browser di-resize
+    // Sesuaikan posisi pill indikator & cache section jika jendela browser di-resize
     window.addEventListener('resize', () => {
+      updateSectionOffsets();
       if (window.innerWidth >= 1024) {
         closeMobileDrawer();
         const activeEl = document.querySelector('.nav-link.is-active') || document.querySelector('.nav-link[href="#home"]');
@@ -239,20 +296,23 @@
       }
     });
 
-    // Inisialisasi pill pada posisi aktif pertama saat dokumen selesai dimuat
+    // Inisialisasi pill & offset saat dokumen selesai dimuat
     window.addEventListener('load', () => {
+      updateSectionOffsets();
       const initialHash = window.location.hash || '#home';
       setActiveNavLink(initialHash, true);
     });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
+        updateSectionOffsets();
         const activeEl = document.querySelector('.nav-link.is-active') || document.querySelector('.nav-link[href="#home"]');
         if (activeEl) updateNavPill(activeEl);
       });
     }
 
     requestAnimationFrame(() => {
+      updateSectionOffsets();
       const initialHash = window.location.hash || '#home';
       setActiveNavLink(initialHash, true);
     });
@@ -260,7 +320,7 @@
 
 
   // -----------------------------------------------------------------------
-  // 3. ANIMASI SCROLL BLUR-REVEAL DENGAN INTERSECTION OBSERVER
+  // 3. ANIMASI SCROLL REVEAL DENGAN INTERSECTION OBSERVER
   // -----------------------------------------------------------------------
   function initScrollBlurReveal() {
     if (!('IntersectionObserver' in window)) {
@@ -269,6 +329,9 @@
     }
 
     const observer = new IntersectionObserver((entries) => {
+      // Hindari memicu animasi puluhan kartu di tengah jalan saat loncat antar menu navbar
+      if (isNavClicking) return;
+
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-revealed');
@@ -277,14 +340,16 @@
       });
     }, {
       root: null,
-      rootMargin: '0px 0px -25px 0px',
+      rootMargin: '0px 0px -20px 0px',
       threshold: 0.05
     });
 
     const observeElements = () => {
       document.querySelectorAll('.scroll-blur-reveal:not(.is-revealed)').forEach(el => {
+        observer.unobserve(el);
         observer.observe(el);
       });
+      updateSectionOffsets();
     };
 
     observeElements();
@@ -296,8 +361,10 @@
   // 4. ACTIVE NAVIGATION LINK SAAT USER MENGGULIR HALAMAN SECARA MANUAL
   // -----------------------------------------------------------------------
   function getActiveSectionId() {
-    const sections = Array.from(document.querySelectorAll('section[id]'));
-    if (!sections.length) return '';
+    if (!cachedSectionOffsets.length) {
+      updateSectionOffsets();
+    }
+    if (!cachedSectionOffsets.length) return '';
 
     const scrollY = window.pageYOffset || document.documentElement.scrollTop;
     const windowHeight = window.innerHeight;
@@ -309,19 +376,17 @@
     }
 
     // 2. Jika masih di bagian paling atas halaman -> Kunci ke Home
-    if (scrollY < 120) {
+    if (scrollY < 100) {
       return 'home';
     }
 
-    // 3. Tentukan section aktif dengan titik probe di 32% tinggi viewport
+    // 3. Tentukan section aktif dengan titik probe di 32% tinggi viewport (tanpa layout reflow!)
     const probeY = scrollY + (windowHeight * 0.32);
 
-    let currentId = sections[0].id;
-    for (let i = 0; i < sections.length; i++) {
-      const sec = sections[i];
-      const secTop = sec.getBoundingClientRect().top + scrollY;
-      if (probeY >= secTop) {
-        currentId = sec.id;
+    let currentId = cachedSectionOffsets[0].id;
+    for (let i = 0; i < cachedSectionOffsets.length; i++) {
+      if (probeY >= cachedSectionOffsets[i].top) {
+        currentId = cachedSectionOffsets[i].id;
       } else {
         break;
       }
@@ -334,14 +399,8 @@
     let ticking = false;
 
     window.addEventListener('scroll', () => {
-      // Jika user baru saja mengklik menu navigasi, PERTAHANKAN lock selama animasi gulir berjalan
-      if (isNavClicking) {
-        clearTimeout(navClickDebounce);
-        navClickDebounce = setTimeout(() => {
-          endNavClickLock();
-        }, 150);
-        return; // TIDAK menjalankan scroll spy saat user mengklik menu!
-      }
+      // Saat program sedang menganimasikan perpindahan navbar, biarkan selesai tanpa interupsi
+      if (isNavClicking) return;
 
       if (!ticking) {
         window.requestAnimationFrame(() => {

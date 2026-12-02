@@ -8,10 +8,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Transisi Halus pada Pergantian Tema & Scroll Halaman */
+/* Transisi Halus pada Pergantian Tema (Scroll dikelola oleh smooth engine JS agar bebas stutter) */
 html {
-  scroll-behavior: smooth;
   transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Ambient Orbs menggunakan radial-gradient murni (0ms beban GPU blur) */
+.ambient-orb-primary {
+  background: radial-gradient(circle, rgba(81, 69, 205, 0.08) 0%, rgba(81, 69, 205, 0) 70%);
+}
+.dark .ambient-orb-primary {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(139, 92, 246, 0) 70%);
+}
+.ambient-orb-secondary {
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.07) 0%, rgba(147, 51, 234, 0) 70%);
+}
+.dark .ambient-orb-secondary {
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.12) 0%, rgba(147, 51, 234, 0) 70%);
 }
 
 /* ========================================================================= */
@@ -41,22 +54,18 @@ html {
 }
 
 /* ========================================================================= */
-/* ANIMASI SCROLL BLUR REVEAL (LEBIH HALUS & ELEGAN)                        */
+/* ANIMASI SCROLL REVEAL (GPU COMPOSITED - RINGAN & MULUS 60/120FPS)         */
 /* ========================================================================= */
 .scroll-blur-reveal {
   opacity: 0;
-  filter: blur(8px);
-  transform: translateY(18px) scale(0.985);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, filter, transform;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .scroll-blur-reveal.is-revealed {
   opacity: 1;
-  filter: blur(0px);
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Stagger delay */

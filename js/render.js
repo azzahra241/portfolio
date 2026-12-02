@@ -248,15 +248,15 @@
       <article class="ref-card flex-none w-[265px] sm:w-[440px] md:w-[480px] overflow-hidden flex flex-col justify-between scroll-blur-reveal">
         <!-- Top Preview Mockup -->
         <div class="relative h-40 sm:h-64 bg-slate-950 overflow-hidden border-b border-stone-200 dark:border-white/10 group">
-          <img src="${proj.image || 'images/projects/project-fraud-detection.svg'}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <img src="${proj.image || 'images/projects/project-fraud-detection.svg'}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
           
           <!-- Category Badges Overlay -->
           <div class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 flex flex-wrap gap-1.5 sm:gap-2 z-10">
-            <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-accent-indigo/90 dark:bg-violet-600/90 backdrop-blur-md text-white shadow-sm">
+            <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-accent-indigo/95 dark:bg-violet-600/95 text-white shadow-sm">
               ${proj.category}
             </span>
             ${proj.badgeOverlay ? `
-              <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-medium bg-black/60 backdrop-blur-md text-slate-200 border border-white/10">
+              <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-medium bg-black/75 text-slate-200 border border-white/10">
                 ${proj.badgeOverlay}
               </span>
             ` : ''}
@@ -264,7 +264,7 @@
 
           <!-- Metric badge right -->
           ${proj.metricBadge ? `
-            <div class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-mono font-semibold bg-black/70 backdrop-blur-md ${proj.metricColor || 'text-emerald-400'} border border-white/10">
+            <div class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-mono font-semibold bg-black/80 ${proj.metricColor || 'text-emerald-400'} border border-white/10">
               ${proj.metricBadge}
             </div>
           ` : ''}
@@ -342,15 +342,15 @@
         <div class="space-y-2.5 sm:space-y-4">
           <!-- Certificate Preview Frame -->
           <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 shadow-sm group cursor-pointer" onclick="window.openCertModal('${c.id}')">
-            <img src="${c.image || 'images/certificates/' + c.id + '.svg'}" alt="${c.title}" class="w-full h-36 sm:h-48 object-cover object-top group-hover:scale-105 transition-transform duration-400" loading="lazy" />
+            <img src="${c.image || 'images/certificates/' + c.id + '.svg'}" alt="${c.title}" class="w-full h-36 sm:h-48 object-cover object-top group-hover:scale-105 transition-transform duration-400" loading="lazy" decoding="async" />
             
             <!-- Category Tag on Top Right -->
-            <span class="absolute top-2 right-2 sm:top-3 sm:right-3 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-accent-indigo/90 dark:bg-violet-600/90 backdrop-blur-md text-white shadow-sm">
+            <span class="absolute top-2 right-2 sm:top-3 sm:right-3 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-accent-indigo/95 dark:bg-violet-600/95 text-white shadow-sm">
               ${c.category || 'Certification'}
             </span>
 
             <!-- Zoom overlay hint -->
-            <div class="absolute inset-0 bg-accent-indigo/30 dark:bg-violet-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-[11px] sm:text-xs font-semibold backdrop-blur-[2px]">
+            <div class="absolute inset-0 bg-accent-indigo/40 dark:bg-violet-950/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-[11px] sm:text-xs font-semibold">
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
               <span>View Details</span>
             </div>
