@@ -143,6 +143,7 @@
 
   function endNavClickLock() {
     isNavClicking = false;
+    document.body.removeAttribute('data-nav-scrolling');
     if (targetSectionId) {
       setActiveNavLink(`#${targetSectionId}`, true);
       targetSectionId = null;
@@ -161,13 +162,15 @@
     const distance = clampedTargetY - startY;
 
     if (Math.abs(distance) < 2) {
-      window.scrollTo(0, clampedTargetY);
+      window.scrollTo({ top: clampedTargetY, behavior: 'auto' });
       if (onComplete) onComplete();
       return;
     }
 
-    // Durasi adaptif mulus (min 400ms, max 760ms)
-    const duration = Math.min(760, Math.max(400, Math.abs(distance) * 0.25));
+    document.body.setAttribute('data-nav-scrolling', 'true');
+
+    // Durasi proporsional dengan kurva easeInOutSine agar gerakan di semua jarak tetap halus dan stabil
+    const duration = Math.min(950, Math.max(460, 320 + Math.abs(distance) * 0.19));
     let startTime = null;
 
     // Jika user menggulir manual saat animasi berlangsung, hentikan segera agar responsif
@@ -178,21 +181,23 @@
     window.addEventListener('wheel', cancelManualScrollHandler, { passive: true, once: true });
     window.addEventListener('touchstart', cancelManualScrollHandler, { passive: true, once: true });
 
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    // easeInOutSine: puncak kecepatan paling landai sehingga bebas stutter/jumping di layar 60Hz maupun 120Hz
+    function easeInOutSine(t) {
+      return -(Math.cos(Math.PI * t) - 1) / 2;
     }
 
     function step(timestamp) {
       if (startTime === null) startTime = timestamp;
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased = easeInOutCubic(progress);
+      const eased = easeInOutSine(progress);
 
-      window.scrollTo(0, startY + distance * eased);
+      window.scrollTo({ top: startY + distance * eased, behavior: 'auto' });
 
       if (progress < 1) {
         scrollAnimId = requestAnimationFrame(step);
       } else {
+        window.scrollTo({ top: clampedTargetY, behavior: 'auto' });
         cancelSmoothScroll();
         if (onComplete) onComplete();
       }
@@ -228,12 +233,10 @@
     navLinks.forEach(link => {
       const href = link.getAttribute('href');
       if (href === activeHref) {
-        link.classList.add('text-white', 'dark:text-white', 'is-active');
-        link.classList.remove('text-slate-600', 'dark:text-slate-300');
+        link.setAttribute('data-active', 'true');
         targetLink = link;
       } else {
-        link.classList.remove('text-white', 'dark:text-white', 'is-active');
-        link.classList.add('text-slate-600', 'dark:text-slate-300');
+        link.removeAttribute('data-active');
       }
     });
 
@@ -261,22 +264,24 @@
         isNavClicking = true;
         targetSectionId = targetId;
 
-        // 2. Luncurkan pill indikator langsung ke link yang dituju
+        // 2. Luncurkan pill indikator langsung ke link yang dituju (tanpa memicu Tailwind MutationObserver)
         setActiveNavLink(href, true);
 
-        // 3. Langsung munculkan konten di section target sebelum bergulir agar tidak animasi di tengah jalan
+        // 3. Pastikan konten di section target tampil sebelum bergulir
         targetSection.querySelectorAll('.scroll-blur-reveal').forEach(el => {
-          el.classList.add('is-revealed');
+          el.setAttribute('data-revealed', 'true');
         });
-        targetSection.classList.add('is-revealed');
+        targetSection.setAttribute('data-revealed', 'true');
 
         // 4. Tutup mobile drawer jika sedang terbuka
         closeMobileDrawer();
 
-        // 5. Scroll halus 60/120fps langsung ke target section
+        // 5. Hitung target offset & jalankan smooth scroll 60/120fps
         const navbar = document.getElementById('navbar');
         const navHeight = navbar ? navbar.offsetHeight : 80;
-        const targetOffsetTop = targetSection.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+        const targetOffsetTop = targetId === 'home'
+          ? 0
+          : Math.max(0, targetSection.getBoundingClientRect().top + window.pageYOffset - navHeight - 12);
 
         smoothScrollTo(targetOffsetTop, () => {
           endNavClickLock();
@@ -289,7 +294,7 @@
       updateSectionOffsets();
       if (window.innerWidth >= 1024) {
         closeMobileDrawer();
-        const activeEl = document.querySelector('.nav-link.is-active') || document.querySelector('.nav-link[href="#home"]');
+        const activeEl = document.querySelector('.nav-link[data-active="true"]') || document.querySelector('.nav-link[href="#home"]');
         if (activeEl) {
           updateNavPill(activeEl);
         }
@@ -306,7 +311,7 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         updateSectionOffsets();
-        const activeEl = document.querySelector('.nav-link.is-active') || document.querySelector('.nav-link[href="#home"]');
+        const activeEl = document.querySelector('.nav-link[data-active="true"]') || document.querySelector('.nav-link[href="#home"]');
         if (activeEl) updateNavPill(activeEl);
       });
     }
@@ -324,17 +329,17 @@
   // -----------------------------------------------------------------------
   function initScrollBlurReveal() {
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.scroll-blur-reveal').forEach(el => el.classList.add('is-revealed'));
+      document.querySelectorAll('.scroll-blur-reveal').forEach(el => el.setAttribute('data-revealed', 'true'));
       return;
     }
 
     const observer = new IntersectionObserver((entries) => {
-      // Hindari memicu animasi puluhan kartu di tengah jalan saat loncat antar menu navbar
+      // Hindari memicu animasi kartu di tengah jalan saat loncat antar menu navbar
       if (isNavClicking) return;
 
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
+          entry.target.setAttribute('data-revealed', 'true');
           observer.unobserve(entry.target);
         }
       });
@@ -345,7 +350,7 @@
     });
 
     const observeElements = () => {
-      document.querySelectorAll('.scroll-blur-reveal:not(.is-revealed)').forEach(el => {
+      document.querySelectorAll('.scroll-blur-reveal:not([data-revealed="true"])').forEach(el => {
         observer.unobserve(el);
         observer.observe(el);
       });

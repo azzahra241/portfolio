@@ -43,14 +43,25 @@ html {
 /* Memastikan teks nav link yang aktif selalu putih bersih dan tidak hilang saat kursor meng-hover */
 .nav-link.is-active,
 .nav-link.is-active:hover,
-.nav-link.is-active:focus {
+.nav-link.is-active:focus,
+.nav-link[data-active="true"],
+.nav-link[data-active="true"]:hover,
+.nav-link[data-active="true"]:focus {
   color: #ffffff !important;
 }
 
 .dark .nav-link.is-active,
 .dark .nav-link.is-active:hover,
-.dark .nav-link.is-active:focus {
+.dark .nav-link.is-active:focus,
+.dark .nav-link[data-active="true"],
+.dark .nav-link[data-active="true"]:hover,
+.dark .nav-link[data-active="true"]:focus {
   color: #ffffff !important;
+}
+
+/* Saat navigasi scroll berjalan, nonaktifkan hover kartu sementara agar GPU tetap 60/120fps */
+body[data-nav-scrolling="true"] .ref-card {
+  pointer-events: none !important;
 }
 
 /* ========================================================================= */
@@ -63,7 +74,8 @@ html {
               transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.scroll-blur-reveal.is-revealed {
+.scroll-blur-reveal.is-revealed,
+.scroll-blur-reveal[data-revealed="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
